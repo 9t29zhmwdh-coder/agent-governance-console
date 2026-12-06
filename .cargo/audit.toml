@@ -13,15 +13,4 @@ ignore = [
     # used here. Revisit if agc-api ever gains an RSA private-key
     # operation, or when a fixed `rsa` release is available.
     "RUSTSEC-2023-0071",
-    # RUSTSEC-2026-0387 (crypto-bigint timing variability) and
-    # RUSTSEC-2026-0620 (curve25519-dalek AVX-512 scalar multiplication bug):
-    # both arrive only through jsonwebtoken 11 (p256/p384 and ed25519-dalek).
-    # agc-api uses jsonwebtoken to VERIFY RS256 tokens (Entra ID); it never
-    # signs, never holds a private EC/Ed25519 key and never accepts Ed25519.
-    # The timing issue concerns secret-dependent operations, the dalek bug
-    # concerns scalar multiplication in the AVX-512 backend. The real fix is
-    # jsonwebtoken 12 (auth major jump, needs a test with real tokens).
-    # Temporary exception, review by 2027-03-06.
-    "RUSTSEC-2026-0387",
-    "RUSTSEC-2026-0620",
 ]
