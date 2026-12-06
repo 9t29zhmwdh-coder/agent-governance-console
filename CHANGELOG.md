@@ -5,6 +5,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.3.5] - 2026-12-06
+
+### Changed
+
+Dependency and CI updates merged since v1.3.4, each with green checks:
+
+- security(deps): gemeldete Crates gezielt anheben (#87)
+- ci(dependabot): monatlich und gruppiert (#86)
+- chore(ci): bump the actions group across 1 directory with 5 updates (#79)
+- chore(deps): update notify requirement from 8 to 9 (#85)
+- security(auth): jsonwebtoken 12, Ausnahmen fuer RUSTSEC-2026-0387 und -0620 entfernen (#88)
+
+---
+
 ## [1.3.4] - 2026-10-12
 
 ### Changed
