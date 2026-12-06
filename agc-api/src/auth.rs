@@ -127,7 +127,8 @@ impl AuthConfig {
         match self {
             AuthConfig::Disabled => Ok(Role::Admin),
             AuthConfig::Hmac { secret } => {
-                let key = DecodingKey::from_secret(secret.as_bytes());
+                // jsonwebtoken 12 rejects empty HMAC secrets; fail closed with a 401 message.
+                let key = DecodingKey::from_secret(secret.as_bytes()).map_err(|e| format!("bad HMAC secret: {e}"))?;
                 let mut validation = Validation::new(Algorithm::HS256);
                 validation.validate_aud = false;
                 // `exp` is optional here (cleared from required_spec_claims):
@@ -198,7 +199,7 @@ mod tests {
 
     fn hmac_token(secret: &str, roles: &[&str]) -> String {
         let claims = serde_json::json!({"roles": roles});
-        encode(&Header::new(Algorithm::HS256), &claims, &EncodingKey::from_secret(secret.as_bytes())).unwrap()
+        encode(&Header::new(Algorithm::HS256), &claims, &EncodingKey::from_secret(secret.as_bytes()).unwrap()).unwrap()
     }
 
     #[tokio::test]
@@ -265,7 +266,7 @@ mod tests {
         let token = jsonwebtoken::encode(
             &Header::new(Algorithm::HS256),
             &claims,
-            &EncodingKey::from_secret(b"s3cret"),
+            &EncodingKey::from_secret(b"s3cret").unwrap(),
         )
         .unwrap();
         let mut headers = HeaderMap::new();
@@ -290,7 +291,7 @@ mod tests {
         let token = jsonwebtoken::encode(
             &Header::new(Algorithm::HS256),
             &claims,
-            &EncodingKey::from_secret(b"s3cret"),
+            &EncodingKey::from_secret(b"s3cret").unwrap(),
         )
         .unwrap();
         let mut headers = HeaderMap::new();

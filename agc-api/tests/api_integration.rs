@@ -565,7 +565,7 @@ fn hmac_jwt(secret: &str, roles: &[&str]) -> String {
     jsonwebtoken::encode(
         &Header::new(Algorithm::HS256),
         &json!({"roles": roles}),
-        &EncodingKey::from_secret(secret.as_bytes()),
+        &EncodingKey::from_secret(secret.as_bytes()).unwrap(),
     )
     .unwrap()
 }
